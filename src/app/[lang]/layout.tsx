@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter_Tight, Unbounded } from "next/font/google"
 import { notFound } from "next/navigation"
 
+import { WebAnalytics } from "@/components/WebAnalytics"
 import { getDictionary, isLocale, locales } from "@/lib/i18n"
 import { ogImage } from "@/lib/seo"
 import { site } from "@/lib/site"
@@ -59,6 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body>
         <div className="grain" aria-hidden="true" />
         {children}
+        {process.env.VERCEL && <WebAnalytics />}
       </body>
     </html>
   )

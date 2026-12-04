@@ -20,6 +20,9 @@ export function proxy(request: NextRequest) {
   const first = pathname.split("/")[1] ?? ""
   if (isLocale(first)) return
 
+  // Vercel Web Analytics also sends POSTs to deployment-specific intake paths.
+  if (request.method === "POST" && /^\/[^/]+\/(?:view|event|session)\/?$/.test(pathname)) return
+
   const locale = detectLocale(request)
   const url = request.nextUrl.clone()
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`
@@ -28,6 +31,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // skip API proxy, Next internals and files with an extension
-  matcher: ["/((?!api|_next|.*\\..*).*)"],
+  // skip API proxy, platform internals and files with an extension
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 }
