@@ -8,6 +8,7 @@ import { site } from "@/lib/site"
 type LegalDoc = { title: string; updated: string; body: ReactNode }
 
 const UPDATED = { ru: "Обновлено 3 ноября 2026", en: "Last updated November 3, 2026" }
+const PRIVACY_UPDATED = { ru: "Обновлено 4 декабря 2026", en: "Last updated December 4, 2026" }
 
 // Unset settings show the variable name, so a missing value is caught before launch
 const setting = (value: string, env: string) => value || <span>[{env}]</span>
@@ -50,7 +51,7 @@ export function privacy(locale: Locale): LegalDoc {
   if (locale === "ru") {
     return {
       title: "Политика конфиденциальности",
-      updated: UPDATED.ru,
+      updated: PRIVACY_UPDATED.ru,
       body: (
         <>
           <p>
@@ -200,17 +201,17 @@ export function privacy(locale: Locale): LegalDoc {
           </ul>
 
           <h2>7. Кому мы передаём данные</h2>
-          <p>Только поставщикам, без которых сервис не работает, и в объёме, необходимом для их задачи:</p>
+          <p>Поставщикам услуг, перечисленным ниже, в объёме, необходимом для их задачи:</p>
           <ul>
             <li>хостинг сервера и базы данных – {hosting};</li>
-            <li>Vercel Inc. (США) – размещение сайта;</li>
+            <li>Vercel Inc. (США) – размещение сайта и статистика посещений;</li>
             <li>Google LLC (США) – отправка писем через Gmail API и чтение выбранных таблиц по вашему поручению;</li>
             <li>ООО НКО «ЮMoney» (ЮKassa, Россия) – приём платежей в рублях;</li>
             <li>Stripe, Inc. (США) и Stripe Payments Europe, Ltd. (Ирландия) – приём платежей в долларах.</li>
           </ul>
           <p>
-            Данные Google не передаются платёжным системам и другим третьим лицам. Аналитических и рекламных сервисов
-            сервис не использует.
+            Данные Google не передаются платёжным системам и другим третьим лицам. Vercel Web Analytics собирает
+            обезличенную статистику посещений сайта без cookie. Рекламные сервисы мы не используем.
           </p>
 
           <h2>8. Трансграничная передача</h2>
@@ -268,7 +269,7 @@ export function privacy(locale: Locale): LegalDoc {
 
   return {
     title: "Privacy Policy",
-    updated: UPDATED.en,
+    updated: PRIVACY_UPDATED.en,
     body: (
       <>
         <p>
@@ -410,17 +411,17 @@ export function privacy(locale: Locale): LegalDoc {
         </ul>
 
         <h2>7. Who we share data with</h2>
-        <p>Only with providers the service cannot work without, and only to the extent their task requires:</p>
+        <p>With the service providers listed below, to the extent needed for their role:</p>
         <ul>
           <li>backend and database hosting – {hosting};</li>
-          <li>Vercel Inc. (USA) – website hosting;</li>
+          <li>Vercel Inc. (USA) – website hosting and traffic analytics;</li>
           <li>Google LLC (USA) – sending email via the Gmail API and reading the spreadsheets you choose, on your instruction;</li>
           <li>YooMoney LLC (YooKassa, Russia) – payments in rubles;</li>
           <li>Stripe, Inc. (USA) and Stripe Payments Europe, Ltd. (Ireland) – payments in US dollars.</li>
         </ul>
         <p>
-          Google user data is never shared with payment providers or other third parties. The service uses no analytics
-          or advertising services.
+          Google user data is never shared with payment providers or other third parties. Vercel Web Analytics collects
+          anonymous website traffic statistics without cookies. We do not use advertising services.
         </p>
 
         <h2>8. International transfers</h2>
