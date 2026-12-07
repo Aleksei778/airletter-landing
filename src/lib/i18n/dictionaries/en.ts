@@ -115,7 +115,7 @@ const en: Dictionary = {
     namePlaceholder: "Name (optional)",
     submitSignIn: "Sign in",
     submitSignUp: "Create account",
-    extension: "Sign in to continue in the Airletter extension.",
+    extension: "Sign in with your email and password to continue in the Airletter extension.",
     agree: "By continuing you accept the",
     terms: "terms of service",
     and: "and",

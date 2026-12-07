@@ -18,20 +18,21 @@ type Props = {
 }
 
 export function LoginPanel({ locale, t, initialMode = "signin", next }: Props) {
-  const router = useRouter()
-  const [mode, setMode] = useState<Mode>(initialMode)
-  const [checking, setChecking] = useState(true)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
   // only same-site relative paths are allowed as a return target
   const target = next?.startsWith("/") && !next.startsWith("//") ? next : `/${locale}/dashboard`
   const fromExtension = target.startsWith("/api/auth/extension/")
+  const router = useRouter()
+  const [mode, setMode] = useState<Mode>(initialMode)
+  const [checking, setChecking] = useState(!fromExtension)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  // backend paths (the extension sign-in flow) need a full page load
+  // backend paths need a full page load
   const go = () => (target.startsWith("/api/") ? window.location.assign(target) : router.replace(target))
 
   useEffect(() => {
+    if (fromExtension) return
+
     // a valid refresh cookie means the user is already signed in
     refreshSession().then((ok) => {
       if (ok) go()
