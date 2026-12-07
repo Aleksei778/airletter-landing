@@ -115,7 +115,7 @@ const ru = {
     namePlaceholder: "Имя (необязательно)",
     submitSignIn: "Войти",
     submitSignUp: "Создать аккаунт",
-    extension: "Войдите, чтобы продолжить в расширении Airletter.",
+    extension: "Войдите по email и паролю, чтобы продолжить в расширении Airletter.",
     agree: "Продолжая, вы принимаете",
     terms: "условия использования",
     and: "и",
